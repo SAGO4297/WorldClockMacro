@@ -1,0 +1,21 @@
+modules:
+  macro:
+    # A Confluence macro is a block authors insert into a page (type "/World Clock").
+    - key: world-clock
+      title: World Clock
+      description: Show the current local time and date for up to three locations.
+      # The UI Kit bundle that renders the macro (see `resources` below).
+      resource: main
+      # `native` renders UI Kit directly in the viewer's browser.
+      render: native
+      # Enables the configuration panel registered with ForgeReconciler.addConfig.
+      config: true
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/aae910f8-e6a3-4159-9f81-335d2583043c
