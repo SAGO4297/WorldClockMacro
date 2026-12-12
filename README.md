@@ -52,3 +52,10 @@ forge install --non-interactive --site <your-site>.atlassian.net --product confl
 After the first install, later `forge deploy` runs are picked up by the site
 automatically. Re-run `install --upgrade` only if you add scopes or egress
 permissions to the manifest.
+
+## Companion app: Macro Migration Hub
+
+[`migration-hub/`](migration-hub/README.md) is a separate Forge admin app
+(prototype) that repairs custom DC user macros showing as "Unknown macro"
+after a DC to Cloud migration. It ships a World Clock preset that turns a
+legacy clock user macro into this World Clock macro.
