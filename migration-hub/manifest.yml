@@ -1,0 +1,37 @@
+modules:
+  # Adds "Macro Migration Hub" to the left menu of Confluence administration
+  # (Settings > Apps section). Only Confluence admins can reach that area, and
+  # every resolver re-checks admin permission as well.
+  confluence:globalSettings:
+    - key: macro-migration-hub
+      title: Macro Migration Hub
+      resource: main
+      # `native` = modern UI Kit, rendered directly in the admin's browser.
+      render: native
+      resolver:
+        function: resolver
+  function:
+    # Backend functions the UI calls through invoke() (src/resolvers/index.js).
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+permissions:
+  scopes:
+    # Read page bodies (ADF) and save the repaired version.
+    - read:page:confluence
+    - write:page:confluence
+    # CQL search: macro = "<legacy macro name>".
+    - search:confluence
+    # Read the signed-in user's permissions to confirm they are an admin.
+    - read:confluence-user
+    # Forge Key-Value Storage for saved mappings and the fix history.
+    - storage:app
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  # Run `forge register` in this folder to create your own app and fill this in.
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
